@@ -89,8 +89,8 @@ $('#startGame').addEventListener('click', () => {
 
 // RELATIONSHIP QUIZ
 const questions = [
-  { question: 'Apa status kamu dalam hidup Salsa?', options: ['Teman satu tongkrongan', 'Partner in crime', 'Atasan sekaligus bos', 'Saingan abadi'], answer: 1, correct: 'Betul! Partner in crime sampai seterusnya. 🖤' },
-  { question: 'Kalau Salsa sedang bad mood, apa yang paling tepat dilakukan?', options: ['Ikut bad mood', 'Menghilang tanpa kabar', 'Temani, dengarkan, dan beri perhatian', 'Pura-pura tidak tahu'], answer: 2, correct: 'Nah, begitu dong. Peka sedikit sama pasangan.' },
+  { question: 'Apa status kamu dalam hidup Salsa?', options: ['Just Friend', 'Partner in crime', 'Bos besar', 'Saingan abadi'], answer: 1, correct: 'Betul! Partner in crime sampai seterusnya. 🖤' },
+  { question: 'Kalau Salsa sedang bad mood, apa yang paling tepat kamu lakukan?', options: ['Ikut bad mood', 'Menghilang tanpa kabar', 'Temani, dengarkan, dan beri perhatian', 'Pura-pura tidak tahu'], answer: 2, correct: 'Nah, begitu dong. Peka sedikit sama pasangan.' },
   { question: 'Apa hadiah terbaik untuk hubungan kita?', options: ['Waktu, perhatian, dan usaha yang tulus', 'Barang paling mahal', 'Menang debat setiap hari', 'Tidak pernah chat'], answer: 0, correct: 'Setuju! Yang penting usaha dan saling hadir.' },
   { question: 'Apa misi kita selanjutnya?', options: ['Terus tumbuh dan saling memilih', 'Berhenti di sini', 'Lomba siapa paling cuek', 'Saling menghilang'], answer: 0, correct: 'Aamiin! Semoga kita terus sama-sama.' }
 ];
