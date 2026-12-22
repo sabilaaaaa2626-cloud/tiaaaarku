@@ -1,127 +1,170 @@
-// ============================================
-// PERSONALISASI: ubah teks dan jawaban di sini
-// ============================================
-document.getElementById('year').textContent = new Date().getFullYear();
+const $ = (selector) => document.querySelector(selector);
+const steps = ['mission', 'quickHandsStep', 'quizStep', 'reasonsStep', 'finalStep'];
+let activeStep = -1;
 
-// Relationship duration, starting from your anniversary date.
-const anniversary = new Date(2026, 2, 23); // 23 March 2026 (month is zero-based)
-function updateRelationshipDuration() {
-  const today = new Date();
-  let years = today.getFullYear() - anniversary.getFullYear();
-  let months = today.getMonth() - anniversary.getMonth();
-  let days = today.getDate() - anniversary.getDate();
-  if (days < 0) {
-    months--;
-    days += new Date(today.getFullYear(), today.getMonth(), 0).getDate();
-  }
-  if (months < 0) { years--; months += 12; }
-  const parts = [];
-  if (years) parts.push(`${years} tahun`);
-  if (months) parts.push(`${months} bulan`);
-  if (days || parts.length === 0) parts.push(`${days} hari`);
-  const el = document.getElementById('relationshipDuration');
-  if (el) el.textContent = `Sudah ${parts.join(', ')} jadi satu tim. And still counting. ♥`;
-}
-updateRelationshipDuration();
+$('#year').textContent = new Date().getFullYear();
 
-
-// QUICK HANDS GAME
-const arena = document.getElementById('arena');
-const scoreEl = document.getElementById('score');
-const timeEl = document.getElementById('time');
-const startBtn = document.getElementById('startGame');
-const resultEl = document.getElementById('gameResult');
-let score = 0, timeLeft = 15, gameTimer = null, spawnTimer = null, playing = false;
-
-function spawnTarget() {
-  if (!playing) return;
-  arena.querySelector('.arena-hint')?.remove();
-  arena.querySelector('.target')?.remove();
-  const target = document.createElement('button');
-  target.className = 'target';
-  target.type = 'button';
-  target.textContent = ['♥','✦','⚡'][Math.floor(Math.random()*3)];
-  target.setAttribute('aria-label','Tangkap target');
-  target.style.left = `${Math.random()*82+3}%`;
-  target.style.top = `${Math.random()*65+8}%`;
-  target.addEventListener('click', () => {
-    if (!playing) return;
-    score++;
-    scoreEl.textContent = String(score).padStart(2,'0');
-    spawnTarget();
+function showStep(id) {
+  document.querySelectorAll('.mission-step').forEach((section) => {
+    section.hidden = section.id !== id;
+    section.classList.remove('step-enter');
   });
-  arena.appendChild(target);
+  const target = document.getElementById(id);
+  if (!target) return;
+  activeStep = steps.indexOf(id);
+  target.hidden = false;
+  void target.offsetWidth;
+  target.classList.add('step-enter');
+  setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
 }
-function endGame() {
-  playing = false;
-  clearInterval(gameTimer); clearInterval(spawnTimer);
-  arena.querySelector('.target')?.remove();
-  startBtn.disabled = false;
-  startBtn.textContent = 'PLAY AGAIN ↗';
-  resultEl.textContent = score >= 15 ? `GILA, ${score} POIN! REFLEKS LEVEL PRO.` : `GOOD TRY! ${score} POIN. YANG PENTING USAHA, CAPTAIN.`;
+
+$('#beginMission').addEventListener('click', () => showStep('mission'));
+$('#toQuickHands').addEventListener('click', () => showStep('quickHandsStep'));
+$('#toQuiz').addEventListener('click', () => { if (gameComplete) showStep('quizStep'); });
+$('#toReasons').addEventListener('click', () => { if (quizComplete) showStep('reasonsStep'); });
+$('#toFinal').addEventListener('click', () => showStep('finalStep'));
+
+// QUICK HANDS: catch as many hearts as possible in 15 seconds.
+let score = 0;
+let timeLeft = 15;
+let gameInterval = null;
+let gameComplete = false;
+let gameRunning = false;
+const arena = $('#gameArena');
+const scoreEl = $('#score');
+const timerEl = $('#timer');
+const feedback = $('#gameFeedback');
+const startCopy = $('#gameStartCopy');
+
+function spawnHeart() {
+  if (!gameRunning) return;
+  const heart = document.createElement('button');
+  heart.className = 'heart-target';
+  heart.type = 'button';
+  heart.textContent = '♥';
+  heart.setAttribute('aria-label', 'Tangkap hati');
+  const maxX = Math.max(0, arena.clientWidth - 58);
+  const maxY = Math.max(0, arena.clientHeight - 58);
+  heart.style.left = `${Math.random() * maxX}px`;
+  heart.style.top = `${Math.random() * maxY}px`;
+  heart.addEventListener('click', () => {
+    if (!gameRunning) return;
+    score++;
+    scoreEl.textContent = String(score).padStart(2, '0');
+    heart.remove();
+    spawnHeart();
+  });
+  arena.querySelectorAll('.heart-target').forEach((oldHeart) => oldHeart.remove());
+  arena.appendChild(heart);
 }
-startBtn.addEventListener('click', () => {
-  if (playing) return;
-  score = 0; timeLeft = 15; playing = true;
-  scoreEl.textContent = '00'; timeEl.textContent = '15';
-  resultEl.textContent = ''; startBtn.disabled = true; startBtn.textContent = 'MISSION ON...';
-  spawnTarget();
-  gameTimer = setInterval(() => {
-    timeLeft--; timeEl.textContent = String(timeLeft).padStart(2,'0');
-    if (timeLeft <= 0) endGame();
+
+function finishGame() {
+  gameRunning = false;
+  clearInterval(gameInterval);
+  arena.querySelectorAll('.heart-target').forEach((heart) => heart.remove());
+  gameComplete = true;
+  $('#toQuiz').disabled = false;
+  $('#gameHint').textContent = 'OBJECTIVE COMPLETE — QUIZ UNLOCKED';
+  feedback.textContent = `Misi selesai! Kamu berhasil menangkap ${score} hati. Lumayan juga refleksnya, Tiarku!`;
+  startCopy.hidden = false;
+  startCopy.innerHTML = '<span class="target-heart">♥</span><p>MISSION COMPLETE</p><p class="micro-label">GOOD JOB, PARTNER.</p>';
+}
+
+$('#startGame').addEventListener('click', () => {
+  if (gameRunning || gameComplete) return;
+  score = 0;
+  timeLeft = 15;
+  gameRunning = true;
+  scoreEl.textContent = '00';
+  timerEl.textContent = '15';
+  feedback.textContent = 'Tangkap hati sebanyak mungkin!';
+  startCopy.hidden = true;
+  spawnHeart();
+  gameInterval = setInterval(() => {
+    timeLeft--;
+    timerEl.textContent = String(timeLeft).padStart(2, '0');
+    if (timeLeft <= 0) finishGame();
   }, 1000);
 });
 
-// QUIZ: edit pertanyaan, pilihan, dan indeks jawaban benar (mulai dari 0)
+// RELATIONSHIP QUIZ
 const questions = [
-  { q: 'Apa status kamu di hidup aku?', a: ['Orang lewat', 'Partner in crime', 'Customer service'], correct: 1, win: 'Benar. Partner satu tim sampai seterusnya. 🖤' },
-  { q: 'Kalau aku lagi bad mood, kamu harus...', a: ['Ikut bad mood', 'Menghilang dulu', 'Dengerin dan temani aku'], correct: 2, win: 'Nah, ini baru jawaban yang aman. 😌' },
-  { q: 'Apa hadiah terbaik buat hubungan kita?', a: ['Saling percaya', 'Menang debat', 'Siapa yang paling benar'], correct: 0, win: 'Good answer. Trust is the real flex.' },
-  { q: 'Misi kita selanjutnya?', a: ['Tetap satu tim', 'Saling cuek', 'Lupa tanggal penting'], correct: 0, win: 'MISSION ACCEPTED. Tetap pilih satu sama lain!' }
+  { question: 'Apa status kamu dalam hidup Salsa?', options: ['Teman satu tongkrongan', 'Partner in crime', 'Atasan sekaligus bos', 'Saingan abadi'], answer: 1, correct: 'Betul! Partner in crime sampai seterusnya. 🖤' },
+  { question: 'Kalau Salsa sedang bad mood, apa yang paling tepat dilakukan?', options: ['Ikut bad mood', 'Menghilang tanpa kabar', 'Temani, dengarkan, dan beri perhatian', 'Pura-pura tidak tahu'], answer: 2, correct: 'Nah, begitu dong. Peka sedikit sama pasangan.' },
+  { question: 'Apa hadiah terbaik untuk hubungan kita?', options: ['Waktu, perhatian, dan usaha yang tulus', 'Barang paling mahal', 'Menang debat setiap hari', 'Tidak pernah chat'], answer: 0, correct: 'Setuju! Yang penting usaha dan saling hadir.' },
+  { question: 'Apa misi kita selanjutnya?', options: ['Terus tumbuh dan saling memilih', 'Berhenti di sini', 'Lomba siapa paling cuek', 'Saling menghilang'], answer: 0, correct: 'Aamiin! Semoga kita terus sama-sama.' }
 ];
-let qIndex = 0, chosen = false;
-const questionEl = document.getElementById('question');
-const answersEl = document.getElementById('answers');
-const countEl = document.getElementById('quizCount');
-const feedbackEl = document.getElementById('quizFeedback');
-const nextBtn = document.getElementById('nextQuestion');
+let questionIndex = 0;
+let selectedAnswer = null;
+let quizComplete = false;
+const questionText = $('#questionText');
+const optionsBox = $('#quizOptions');
+const quizFeedback = $('#quizFeedback');
+const nextButton = $('#nextQuestion');
 
 function renderQuestion() {
-  const item = questions[qIndex];
-  countEl.textContent = `QUESTION ${String(qIndex+1).padStart(2,'0')} / ${String(questions.length).padStart(2,'0')}`;
-  questionEl.textContent = item.q;
-  answersEl.innerHTML = '';
-  feedbackEl.textContent = '';
-  nextBtn.disabled = true;
-  nextBtn.textContent = qIndex === questions.length-1 ? 'FINISH MISSION ✓' : 'NEXT QUESTION →';
-  chosen = false;
-  item.a.forEach((answer, index) => {
-    const btn = document.createElement('button');
-    btn.className = 'answer'; btn.type = 'button'; btn.textContent = answer;
-    btn.addEventListener('click', () => {
-      if (chosen) return;
-      chosen = true;
-      [...answersEl.children].forEach(b => b.disabled = true);
-      btn.classList.add('selected');
-      feedbackEl.textContent = index === item.correct ? item.win : 'Hmm, coba pikir lagi... tapi jawaban ini tetap dimaafkan. 😎';
-      nextBtn.disabled = false;
-    });
-    answersEl.appendChild(btn);
+  const q = questions[questionIndex];
+  selectedAnswer = null;
+  questionText.textContent = q.question;
+  $('#questionCount').textContent = `QUESTION ${String(questionIndex + 1).padStart(2, '0')} / 04`;
+  $('#quizProgressText').textContent = `${Math.round((questionIndex / questions.length) * 100)}% COMPLETE`;
+  $('#quizProgressBar').style.width = `${(questionIndex / questions.length) * 100}%`;
+  optionsBox.innerHTML = '';
+  quizFeedback.textContent = 'Pilih jawaban yang paling tepat.';
+  nextButton.disabled = true;
+  nextButton.innerHTML = 'JAWAB DULU YA <span>→</span>';
+  q.options.forEach((option, index) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'quiz-option';
+    button.textContent = `${String.fromCharCode(65 + index)}. ${option}`;
+    button.addEventListener('click', () => chooseAnswer(index));
+    optionsBox.appendChild(button);
   });
 }
-nextBtn.addEventListener('click', () => {
-  if (!chosen) return;
-  if (qIndex < questions.length-1) { qIndex++; renderQuestion(); }
-  else {
-    questionEl.textContent = 'MISSION COMPLETED!';
-    answersEl.innerHTML = '<p class="muted">Kamu resmi lulus ujian jadi pasangan. Hadiah bisa ditagih langsung ke pengirim website ini. 🏆</p>';
-    countEl.textContent = 'FINAL RESULT';
-    feedbackEl.textContent = 'GOOD JOB, CAPTAIN!';
-    nextBtn.disabled = true; nextBtn.textContent = 'COMPLETED ✓';
+
+function chooseAnswer(index) {
+  if (selectedAnswer !== null) return;
+  selectedAnswer = index;
+  const q = questions[questionIndex];
+  const choices = [...optionsBox.querySelectorAll('.quiz-option')];
+  choices.forEach((button, i) => {
+    button.disabled = true;
+    if (i === q.answer) button.classList.add('correct');
+    else if (i === index) button.classList.add('wrong');
+  });
+  if (index === q.answer) {
+    quizFeedback.textContent = q.correct;
+  } else {
+    quizFeedback.textContent = `Belum tepat! Jawaban yang benar: ${q.options[q.answer]}. Coba lebih kenali Salsa, ya. 😜`;
+  }
+  nextButton.disabled = false;
+  nextButton.innerHTML = questionIndex === questions.length - 1 ? 'SELESAIKAN QUIZ <span>→</span>' : 'PERTANYAAN BERIKUTNYA <span>→</span>';
+}
+
+nextButton.addEventListener('click', () => {
+  if (selectedAnswer === null) return;
+  if (questionIndex < questions.length - 1) {
+    questionIndex++;
+    renderQuestion();
+  } else {
+    quizComplete = true;
+    $('#quizProgressBar').style.width = '100%';
+    $('#quizProgressText').textContent = '100% COMPLETE';
+    $('#questionCount').textContent = 'MISSION COMPLETE';
+    questionText.textContent = 'You know us pretty well!';
+    optionsBox.innerHTML = '<p class="quiz-feedback">Terima kasih sudah ikut menjawab. Sertifikat pasangan teladan sedang diproses. (Bercanda, hehe.)</p>';
+    quizFeedback.textContent = 'Semua pertanyaan sudah dijawab. Tahap berikutnya terbuka!';
+    nextButton.disabled = true;
+    nextButton.textContent = 'QUIZ SELESAI ✓';
+    $('#toReasons').disabled = false;
+    $('#quizHint').textContent = 'OBJECTIVE COMPLETE — REASONS UNLOCKED';
   }
 });
 renderQuestion();
 
-document.getElementById('surpriseBtn').addEventListener('click', () => {
-  document.getElementById('surprise').textContent = 'CLAIM APPROVED. Peluknya berlaku sekarang. Jangan banyak alasan! ♥';
+$('#surpriseBtn').addEventListener('click', () => {
+  $('#surpriseMessage').textContent = 'CLAIM APPROVED. Peluknya berlaku sekarang. Jangan banyak alasan! ♥';
+  $('#surpriseBtn').textContent = 'HUG CLAIMED ✓';
+  $('#surpriseBtn').disabled = true;
 });
