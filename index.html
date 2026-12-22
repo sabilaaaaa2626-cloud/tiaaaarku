@@ -1,103 +1,112 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101b1b">
-  <title>Mission: Mensive Day — Tiarku &amp; Salsa</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101b1b" />
+  <meta name="description" content="Mission: Mensive Day — Tiarku & Salsa" />
+  <title>Mission: Mensive Day — Tiarku & Salsa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700;800;900&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="grain"></div>
+  <div class="grain" aria-hidden="true"></div>
   <header class="topbar">
-    <a class="brand" href="#home"><span class="brand-mark">M.</span> OUR LITTLE ARCHIVE</a>
-    <span class="top-tag">EST. <span id="year">2026</span> · CLASSIFIED WITH LOVE</span>
+    <a class="brand" href="#top">T<span>×</span>S <small>EST. 23.03.26</small></a>
+    <span class="topbar-note">CLASSIFIED RELATIONSHIP FILE <i>●</i></span>
   </header>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-copy">
-        <p class="eyebrow">A SPECIAL MISSION FOR TIARKU</p>
-        <h1>HAPPY<br><em>MENSIVE</em><br>DAY<span class="period">.</span></h1>
-        <p class="hero-desc">Untuk Tiarku, laki-laki favorit yang kadang ngeselin, tapi tetap paling aku pilih. Dari Salsa, your forever teammate.</p>
-        <a class="primary-btn" href="#mission">MULAI MISI <span>↗</span></a>
-      </div>
-      <div class="hero-art" aria-label="Ilustrasi kartu misi">
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="stamp">TOP<br>SECRET</div>
-        <div class="hero-card">
-          <div class="card-top"><span>FIELD NOTE / 001</span><span>♥</span></div>
-          <div class="big-star">✳</div>
-          <p class="card-label">MY FAVORITE PERSON · TIARKU</p>
-          <h2>TIAR.</h2>
-          <div class="card-bottom"><span>NO REFUND<br>NO EXCHANGE</span><span>♥ ♥ ♥</span></div>
+  <main id="top">
+    <section class="hero" id="opening">
+      <div class="hero-kicker"><span class="status-dot"></span> PRIVATE MISSION / NO. 023</div>
+      <p class="hero-overline">A VERY IMPORTANT DAY FOR</p>
+      <h1>TIAR<span class="amp">&</span><br><em>SALSA.</em></h1>
+      <div class="hero-bottom">
+        <p class="hero-copy">Satu misi kecil untuk orang<br>yang punya tempat paling besar.</p>
+        <div class="hero-action">
+          <span class="micro-label">ARE YOU READY, PARTNER?</span>
+          <button class="primary-btn" id="beginMission">MULAI MISI <span>↗</span></button>
         </div>
-        <span class="floating f1">100% MY GUY</span><span class="floating f2">HANDLE WITH CARE</span>
       </div>
+      <div class="hero-stamp">TOP<br>SECRET<br><b>♥</b></div>
     </section>
 
-    <section class="ticker"><div>YOU + ME <b>✳</b> SAME TEAM <b>✳</b> GOOD TIMES <b>✳</b> STILL CHOOSING YOU <b>✳</b> YOU + ME <b>✳</b> SAME TEAM <b>✳</b></div></section>
+    <div class="ticker" aria-hidden="true"><div>ONE TEAM • ONE HEART • STILL CHOOSING YOU • ONE TEAM • ONE HEART • STILL CHOOSING YOU • </div></div>
 
-    <section class="section note-section" id="mission">
-      <div class="section-head"><p class="eyebrow">01 / THE MAIN MESSAGE</p><span class="tiny-line"></span><span class="section-no">01</span></div>
-      <div class="note-grid">
-        <div><h2>TO MY<br><em>FAVORITE HUMAN.</em></h2><p class="muted">23 MARCH 2026 · THE DAY OUR TEAM BEGAN<br><strong id="relationshipDuration">Counting our days...</strong></p></div>
-        <article class="letter">
-          <div class="letter-meta"><span>PERSONAL MESSAGE</span><span>OPEN WHEN YOU SMILE :)</span></div>
-          <p>Happy mensive day, Tiarku! 🖤</p>
-          <p>Terima kasih sudah jadi partner cerita, partner ketawa, dan partner debat untuk hal-hal yang kadang sebenarnya tidak penting. Sejak 23 Maret 2026, ada satu orang yang makin sering muncul di hari-hariku: kamu. Semoga kita selalu punya alasan untuk saling memilih, saling dukung, dan tumbuh jadi versi yang lebih baik.</p>
-          <p>Aku tidak minta hubungan yang selalu sempurna. Cukup kita tetap satu tim: kalau ada masalah, hadapi bareng; kalau ada bahagia, rayakan bareng. Tetap jadi kamu yang kuat, baik, dan sedikit menyebalkan itu. Semoga kita bisa sama-sama terus hingga maut memisahkan. Asekk, berat juga misi kita kali ini. 😎</p>
-          <p class="sign">With love,<br><strong>Salsa, your favorite teammate.</strong></p>
-          <span class="letter-seal">♥</span>
+    <section class="mission-step note-section" id="mission" hidden>
+      <div class="section-index">01 / A LITTLE NOTE</div>
+      <div class="note-layout">
+        <div>
+          <p class="eyebrow">TO MY FAVORITE HUMAN</p>
+          <h2>Dear, <em>Tiarku.</em></h2>
+          <p class="note-intro">Ada surat kecil dari orang yang kadang menyebalkan, tapi sayangnya paling sayang sama kamu.</p>
+        </div>
+        <article class="letter-card">
+          <div class="letter-top"><span>PERSONAL LETTER</span><span>23.03.26 — ∞</span></div>
+          <p>Hai, Tiarku!</p>
+          <p>Selamat mensive day untuk kita. Terima kasih sudah hadir, bertahan, dan menjadi bagian dari hari-hariku. Aku mungkin belum selalu sempurna dalam memahami kamu, kadang masih keras kepala, suka jahil, atau bikin kamu geleng-geleng kepala. Tapi satu hal yang selalu aku usahakan: tetap memilih kamu.</p>
+          <p>Semoga kita terus belajar memahami satu sama lain, saling menguatkan, dan merayakan hal-hal kecil bersama. Kalau nanti ada hari yang tidak mudah, semoga kita tetap ingat kalau kita ini satu tim, bukan dua orang yang saling melawan.</p>
+          <p class="letter-highlight">Bisa sama-sama terus hingga maut memisahkan, asekk. 🖤</p>
+          <p>With love,</p>
+          <p class="signature">Salsa</p>
+          <div class="letter-seal">S ♥ T</div>
         </article>
       </div>
+      <div class="step-footer"><span class="step-hint">NEXT OBJECTIVE: TEST YOUR REFLEXES</span><button class="secondary-btn" id="toQuickHands">LANJUT KE GAME <span>→</span></button></div>
     </section>
 
-    <section class="section games-section" id="games">
-      <div class="section-head"><p class="eyebrow">02 / TRAINING GROUND</p><span class="tiny-line"></span><span class="section-no">02</span></div>
-      <div class="games-title"><h2>LET'S PLAY,<br><em>CHAMP.</em></h2><p class="muted">Buktikan kalau kamu bukan cuma jago bikin aku salting.</p></div>
-      <div class="game-grid">
-        <article class="game-card">
-          <div class="game-icon">⚡</div><p class="eyebrow">MINI GAME 01</p><h3>QUICK HANDS</h3>
-          <p>Tangkap sebanyak mungkin ikon hati dalam 15 detik. Siap-siap, jangan sampai kalah sama jempol sendiri.</p>
-          <div class="game-stats"><span>SCORE <b id="score">00</b></span><span>TIME <b id="time">15</b>s</span></div>
-          <div class="arena" id="arena"><span class="arena-hint">Tekan START untuk mulai</span></div>
-          <button class="dark-btn" id="startGame">START GAME ↗</button>
-          <p class="game-result" id="gameResult" aria-live="polite"></p>
-        </article>
-        <article class="game-card quiz-card">
-          <div class="game-icon">🎯</div><p class="eyebrow">MINI GAME 02</p><h3>HOW WELL DO YOU KNOW US?</h3>
-          <p>Jawab pertanyaan singkat ini. Tidak ada hukuman, paling cuma diminta traktir.</p>
-          <div class="quiz-box">
-            <p class="quiz-count" id="quizCount">QUESTION 01 / 04</p>
-            <h4 id="question">Apa status kamu di hidup aku?</h4>
-            <div id="answers" class="answers"></div>
-            <p id="quizFeedback" class="quiz-feedback" aria-live="polite"></p>
-            <button class="dark-btn" id="nextQuestion" disabled>NEXT QUESTION →</button>
-          </div>
-        </article>
+    <section class="mission-step games-section" id="quickHandsStep" hidden>
+      <div class="section-index">02 / QUICK HANDS</div>
+      <div class="game-heading"><p class="eyebrow">A LITTLE TEST OF REFLEX</p><h2>Catch the <em>love.</em></h2><p>Tangkap ikon hati sebanyak-banyaknya dalam 15 detik. Jangan sampai kalah sama jempol sendiri.</p></div>
+      <div class="game-panel">
+        <div class="game-stats"><div><span class="micro-label">SCORE</span><strong id="score">00</strong></div><div><span class="micro-label">TIME LEFT</span><strong id="timer">15</strong></div><div><span class="micro-label">TARGET</span><strong>♥</strong></div></div>
+        <div class="game-arena" id="gameArena"><div class="game-start-copy" id="gameStartCopy"><span class="target-heart">♥</span><p>SIAPKAN JEMPOLMU</p><button class="primary-btn" id="startGame">MULAI 15 DETIK <span>↗</span></button></div></div>
+        <p class="game-feedback" id="gameFeedback" aria-live="polite">Tekan tombol mulai, lalu tangkap hati yang muncul.</p>
       </div>
+      <div class="step-footer"><span class="step-hint" id="gameHint">SELESAIKAN GAME UNTUK MEMBUKA TAHAP BERIKUTNYA</span><button class="secondary-btn" id="toQuiz" disabled>LANJUT KE QUIZ <span>→</span></button></div>
     </section>
 
-    <section class="section reasons-section">
-      <div class="section-head"><p class="eyebrow">03 / REASONS & REMINDERS</p><span class="tiny-line"></span><span class="section-no">03</span></div>
-      <h2>THINGS I<br><em>APPRECIATE.</em></h2>
-      <div class="reason-grid">
-        <div class="reason"><span>01</span><h3>Your effort.</h3><p>Hal-hal kecil yang kamu usahakan tetap berarti besar.</p></div>
-        <div class="reason"><span>02</span><h3>Your laugh.</h3><p>Suara ketawamu kadang lebih ampuh dari kopi.</p></div>
-        <div class="reason"><span>03</span><h3>Your presence.</h3><p>Terima kasih sudah hadir dan jadi tempat pulang yang nyaman.</p></div>
+    <section class="mission-step quiz-section" id="quizStep" hidden>
+      <div class="section-index">03 / RELATIONSHIP QUIZ</div>
+      <div class="game-heading"><p class="eyebrow">HOW WELL DO YOU KNOW US?</p><h2>Choose <em>wisely.</em></h2><p>Empat pertanyaan penting. Tenang, tidak ada remedial… mungkin.</p></div>
+      <div class="quiz-card">
+        <div class="quiz-progress"><span id="questionCount">QUESTION 01 / 04</span><span id="quizProgressText">0% COMPLETE</span></div>
+        <div class="progress-track"><div id="quizProgressBar"></div></div>
+        <h3 id="questionText">Apa status kamu dalam hidup Salsa?</h3>
+        <div class="quiz-options" id="quizOptions"></div>
+        <p class="quiz-feedback" id="quizFeedback" aria-live="polite">Pilih jawaban yang paling tepat.</p>
+        <button class="secondary-btn quiz-next" id="nextQuestion" disabled>JAWAB DULU YA <span>→</span></button>
       </div>
+      <div class="step-footer"><span class="step-hint" id="quizHint">JAWAB SEMUA PERTANYAAN UNTUK MELANJUTKAN</span><button class="secondary-btn" id="toReasons" disabled>LANJUT KE REASONS <span>→</span></button></div>
     </section>
 
-    <section class="final-cta">
-      <p class="eyebrow">MISSION STATUS: COMPLETED</p>
-      <h2>STILL MY<br><em>NUMBER ONE.</em></h2>
-      <p>Bonus misi: tutup halaman ini, lalu minta peluk dari pengirimnya.</p>
-      <button class="primary-btn" id="surpriseBtn">CLAIM YOUR HUG ♥</button>
-      <p id="surprise" class="surprise" aria-live="polite"></p>
+    <section class="mission-step reasons-section" id="reasonsStep" hidden>
+      <div class="section-index">04 / REASONS WHY</div>
+      <p class="eyebrow">JUST IN CASE YOU FORGET</p>
+      <h2>Reasons why<br><em>it's you.</em></h2>
+      <div class="reasons-grid">
+        <article class="reason-card"><span>01</span><h3>Your presence.</h3><p>Karena hal sederhana terasa lebih menyenangkan kalau ada kamu.</p></article>
+        <article class="reason-card"><span>02</span><h3>Your silly side.</h3><p>Humor dan tingkahmu yang kadang ajaib itu selalu punya cara bikin aku tersenyum.</p></article>
+        <article class="reason-card"><span>03</span><h3>Our little team.</h3><p>Kita bisa saling belajar, saling dukung, dan tumbuh bersama.</p></article>
+        <article class="reason-card"><span>04</span><h3>Simply, you.</h3><p>Bukan karena kamu harus sempurna. Aku sayang kamu sebagai kamu.</p></article>
+      </div>
+      <div class="step-footer"><span class="step-hint">FINAL OBJECTIVE UNLOCKED</span><button class="secondary-btn" id="toFinal">BUKA KEJUTAN <span>→</span></button></div>
+    </section>
+
+    <section class="mission-step final-cta" id="finalStep" hidden>
+      <div class="final-orbit" aria-hidden="true">♥</div>
+      <p class="eyebrow">MISSION STATUS: SUCCESS</p>
+      <h2>One last<br><em>thing.</em></h2>
+      <p class="final-copy">Terima kasih sudah jadi partner dalam misi ini. Hadiah terakhir tidak bisa dikirim lewat kurir, jadi harus diambil langsung.</p>
+      <button class="primary-btn hug-btn" id="surpriseBtn">CLAIM YOUR HUG <span>♥</span></button>
+      <p class="surprise-message" id="surpriseMessage" aria-live="polite"></p>
+      <span class="final-hint">VALID FOR TIARKU ONLY · FROM SALSA WITH LOVE</span>
     </section>
   </main>
-  <footer><span>MADE WITH ♥ BY SALSA, FOR TIARKU</span><span>END OF TRANSMISSION / 001</span></footer>
+
+  <footer class="site-footer"><span>© <span id="year"></span> T × S</span><span>MADE WITH A LITTLE LOVE & A LOT OF ATTITUDE.</span><span>23—03—26 <b>♥</b></span></footer>
   <script src="script.js"></script>
 </body>
 </html>
