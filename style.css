@@ -262,3 +262,101 @@
     font-size: 9px;
   }
 }
+
+
+/* FINAL FIX - RELATIONSHIP QUIZ */
+
+.quiz-section {
+  background: #222d27 !important;
+  color: #eeeade !important;
+}
+
+.quiz-section .section-index {
+  color: #ef704b !important;
+}
+
+.quiz-section .eyebrow {
+  color: #b7bd83 !important;
+}
+
+.quiz-section .game-heading h2 {
+  color: #eeeade !important;
+}
+
+.quiz-section .game-heading p {
+  color: #b9bbae !important;
+}
+
+.quiz-section .quiz-card {
+  background: #f7f4eb !important;
+  color: #101b1b !important;
+  border: 1px solid #b7bd83;
+  padding: 28px;
+}
+
+.quiz-card .quiz-progress {
+  color: #596044 !important;
+}
+
+.quiz-card h3 {
+  color: #101b1b !important;
+  line-height: 1.4;
+}
+
+.quiz-card .quiz-option {
+  background: #eeeade !important;
+  color: #101b1b !important;
+  border: 1px solid #a8aa98 !important;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.quiz-card .quiz-option:hover:not(:disabled) {
+  background: #dfe1cc !important;
+  border-color: #596044 !important;
+}
+
+.quiz-card .quiz-option.correct {
+  background: #dce8ce !important;
+  color: #19351d !important;
+  border: 1px solid #607b45 !important;
+}
+
+.quiz-card .quiz-option.wrong {
+  background: #f4ded6 !important;
+  color: #792b19 !important;
+  border: 1px solid #ef704b !important;
+}
+
+.quiz-card .quiz-feedback {
+  color: #34472d !important;
+  line-height: 1.6;
+}
+
+.quiz-card .quiz-next {
+  background: #b7bd83 !important;
+  color: #101b1b !important;
+}
+
+.quiz-section .step-hint {
+  color: #b9bbae !important;
+}
+
+@media (max-width: 760px) {
+  .quiz-section {
+    padding: 65px 7vw !important;
+  }
+
+  .quiz-section .quiz-card {
+    padding: 20px !important;
+  }
+
+  .quiz-card h3 {
+    font-size: 21px;
+  }
+
+  .quiz-card .quiz-option {
+    font-size: 13px;
+    padding: 14px;
+  }
+}
