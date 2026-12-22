@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b1b">
+  <title>Mission: Mensive Day — Tiarku &amp; Salsa</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="grain"></div>
+  <header class="topbar">
+    <a class="brand" href="#home"><span class="brand-mark">M.</span> OUR LITTLE ARCHIVE</a>
+    <span class="top-tag">EST. <span id="year">2026</span> · CLASSIFIED WITH LOVE</span>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">A SPECIAL MISSION FOR TIARKU</p>
+        <h1>HAPPY<br><em>MENSIVE</em><br>DAY<span class="period">.</span></h1>
+        <p class="hero-desc">Untuk Tiarku, laki-laki favorit yang kadang ngeselin, tapi tetap paling aku pilih. Dari Salsa, your forever teammate.</p>
+        <a class="primary-btn" href="#mission">MULAI MISI <span>↗</span></a>
+      </div>
+      <div class="hero-art" aria-label="Ilustrasi kartu misi">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="stamp">TOP<br>SECRET</div>
+        <div class="hero-card">
+          <div class="card-top"><span>FIELD NOTE / 001</span><span>♥</span></div>
+          <div class="big-star">✳</div>
+          <p class="card-label">MY FAVORITE PERSON · TIARKU</p>
+          <h2>TIAR.</h2>
+          <div class="card-bottom"><span>NO REFUND<br>NO EXCHANGE</span><span>♥ ♥ ♥</span></div>
+        </div>
+        <span class="floating f1">100% MY GUY</span><span class="floating f2">HANDLE WITH CARE</span>
+      </div>
+    </section>
+
+    <section class="ticker"><div>YOU + ME <b>✳</b> SAME TEAM <b>✳</b> GOOD TIMES <b>✳</b> STILL CHOOSING YOU <b>✳</b> YOU + ME <b>✳</b> SAME TEAM <b>✳</b></div></section>
+
+    <section class="section note-section" id="mission">
+      <div class="section-head"><p class="eyebrow">01 / THE MAIN MESSAGE</p><span class="tiny-line"></span><span class="section-no">01</span></div>
+      <div class="note-grid">
+        <div><h2>TO MY<br><em>FAVORITE HUMAN.</em></h2><p class="muted">23 MARCH 2026 · THE DAY OUR TEAM BEGAN<br><strong id="relationshipDuration">Counting our days...</strong></p></div>
+        <article class="letter">
+          <div class="letter-meta"><span>PERSONAL MESSAGE</span><span>OPEN WHEN YOU SMILE :)</span></div>
+          <p>Happy mensive day, Tiarku! 🖤</p>
+          <p>Terima kasih sudah jadi partner cerita, partner ketawa, dan partner debat untuk hal-hal yang kadang sebenarnya tidak penting. Sejak 23 Maret 2026, ada satu orang yang makin sering muncul di hari-hariku: kamu. Semoga kita selalu punya alasan untuk saling memilih, saling dukung, dan tumbuh jadi versi yang lebih baik.</p>
+          <p>Aku tidak minta hubungan yang selalu sempurna. Cukup kita tetap satu tim: kalau ada masalah, hadapi bareng; kalau ada bahagia, rayakan bareng. Tetap jadi kamu yang kuat, baik, dan sedikit menyebalkan itu. Semoga kita bisa sama-sama terus hingga maut memisahkan. Asekk, berat juga misi kita kali ini. 😎</p>
+          <p class="sign">With love,<br><strong>Salsa, your favorite teammate.</strong></p>
+          <span class="letter-seal">♥</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="section games-section" id="games">
+      <div class="section-head"><p class="eyebrow">02 / TRAINING GROUND</p><span class="tiny-line"></span><span class="section-no">02</span></div>
+      <div class="games-title"><h2>LET'S PLAY,<br><em>CHAMP.</em></h2><p class="muted">Buktikan kalau kamu bukan cuma jago bikin aku salting.</p></div>
+      <div class="game-grid">
+        <article class="game-card">
+          <div class="game-icon">⚡</div><p class="eyebrow">MINI GAME 01</p><h3>QUICK HANDS</h3>
+          <p>Tangkap sebanyak mungkin ikon hati dalam 15 detik. Siap-siap, jangan sampai kalah sama jempol sendiri.</p>
+          <div class="game-stats"><span>SCORE <b id="score">00</b></span><span>TIME <b id="time">15</b>s</span></div>
+          <div class="arena" id="arena"><span class="arena-hint">Tekan START untuk mulai</span></div>
+          <button class="dark-btn" id="startGame">START GAME ↗</button>
+          <p class="game-result" id="gameResult" aria-live="polite"></p>
+        </article>
+        <article class="game-card quiz-card">
+          <div class="game-icon">🎯</div><p class="eyebrow">MINI GAME 02</p><h3>HOW WELL DO YOU KNOW US?</h3>
+          <p>Jawab pertanyaan singkat ini. Tidak ada hukuman, paling cuma diminta traktir.</p>
+          <div class="quiz-box">
+            <p class="quiz-count" id="quizCount">QUESTION 01 / 04</p>
+            <h4 id="question">Apa status kamu di hidup aku?</h4>
+            <div id="answers" class="answers"></div>
+            <p id="quizFeedback" class="quiz-feedback" aria-live="polite"></p>
+            <button class="dark-btn" id="nextQuestion" disabled>NEXT QUESTION →</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section reasons-section">
+      <div class="section-head"><p class="eyebrow">03 / REASONS & REMINDERS</p><span class="tiny-line"></span><span class="section-no">03</span></div>
+      <h2>THINGS I<br><em>APPRECIATE.</em></h2>
+      <div class="reason-grid">
+        <div class="reason"><span>01</span><h3>Your effort.</h3><p>Hal-hal kecil yang kamu usahakan tetap berarti besar.</p></div>
+        <div class="reason"><span>02</span><h3>Your laugh.</h3><p>Suara ketawamu kadang lebih ampuh dari kopi.</p></div>
+        <div class="reason"><span>03</span><h3>Your presence.</h3><p>Terima kasih sudah hadir dan jadi tempat pulang yang nyaman.</p></div>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <p class="eyebrow">MISSION STATUS: COMPLETED</p>
+      <h2>STILL MY<br><em>NUMBER ONE.</em></h2>
+      <p>Bonus misi: tutup halaman ini, lalu minta peluk dari pengirimnya.</p>
+      <button class="primary-btn" id="surpriseBtn">CLAIM YOUR HUG ♥</button>
+      <p id="surprise" class="surprise" aria-live="polite"></p>
+    </section>
+  </main>
+  <footer><span>MADE WITH ♥ BY SALSA, FOR TIARKU</span><span>END OF TRANSMISSION / 001</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
